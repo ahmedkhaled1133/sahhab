@@ -8,8 +8,20 @@
 <meta name="theme-color" content="#0B1020">
 <meta property="og:title" content="سحّاب — نزّل أي فيديو من أي موقع">
 <meta property="og:description" content="تحميل فيديوهات وصور وصوت من أي موقع، مشغّل داخلي، MP3، ترجمة، وقفل PIN. من غير إعلانات.">
-<meta property="og:image" content="1-icon.png">
+<meta property="og:image" content="https://sahhab.pages.dev/4-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://sahhab.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="سحّاب">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="سحّاب — نزّل أي فيديو من أي موقع">
+<meta name="twitter:description" content="تحميل فيديوهات وصور وصوت من أي موقع، مشغّل داخلي، MP3، ترجمة، وقفل PIN. من غير إعلانات.">
+<meta name="twitter:image" content="https://sahhab.pages.dev/4-og.png">
 <link rel="icon" href="1-icon.png">
+<link rel="apple-touch-icon" href="7-icon-192.png">
+<link rel="manifest" href="14-manifest.webmanifest">
 <link rel="preload" href="7-kufi-black.ttf" as="font" type="font/ttf" crossorigin>
 <style>
 @font-face{
@@ -168,6 +180,54 @@ footer{
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+
+<style>
+/* ---- added sections ---- */
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--muted)}
+.sec{position:relative;padding:34px 18px;max-width:760px;margin:0 auto}
+.sec > h2{font-size:clamp(22px,6.4vw,30px);margin:0 0 6px}
+.sec .sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.site-tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 12px;text-align:center;font-weight:800;font-size:15px}
+.site-tile span{display:block;font-weight:600;font-size:12.5px;color:var(--muted);margin-top:2px}
+/* changelog */
+.log{list-style:none;margin:0;padding:0}
+.log li{position:relative;padding:0 18px 18px 0;border-inline-start:2px solid rgba(255,255,255,.10);margin-inline-start:6px}
+.log li:last-child{border-inline-start-color:transparent;padding-bottom:0}
+.log li::before{content:"";position:absolute;inset-inline-start:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--grad)}
+.log .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.log b{font-size:16px}
+.log time{font-size:12.5px;color:var(--muted)}
+.log p{margin:4px 0 0;font-size:14.5px;color:#DCE2F7}
+.tag-app{font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px}
+.tag-sahhab{background:rgba(255,77,126,.16);color:#FF9BB7;border:1px solid rgba(255,77,126,.35)}
+.tag-ishara{background:rgba(0,212,160,.14);color:#7BF0D0;border:1px solid rgba(0,212,160,.35)}
+/* ishara block */
+.ishara{background:linear-gradient(160deg,rgba(0,212,160,.10),rgba(42,140,240,.10));border:1px solid rgba(0,212,160,.28);border-radius:24px;padding:20px}
+.ishara .head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.ishara-logo{width:64px;height:64px;flex:0 0 64px;filter:drop-shadow(0 8px 18px rgba(0,212,160,.35))}
+.ishara h3{margin:0;font-size:22px}
+.ishara .who{color:#8FE9CE;font-size:13.5px;margin:2px 0 0}
+.ishara p{margin:0 0 12px;color:#DCE2F7;font-size:15px}
+.ishara .feat{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.ishara .feat span{font-size:12.5px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(0,212,160,.25)}
+.btn.ishara-btn{background:linear-gradient(135deg,#00D4A0,#2A8CF0);color:#04231C;box-shadow:0 12px 28px rgba(0,212,160,.28)}
+/* install steps */
+.steps{display:grid;gap:12px}
+.step{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.step .n{flex:0 0 34px;height:34px;border-radius:12px;background:var(--grad);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-family:'Kufi',sans-serif}
+.step h4{margin:0 0 3px;font-size:15.5px}
+.step p{margin:0;font-size:14px;color:var(--muted)}
+/* share */
+.share-row{display:flex;flex-wrap:wrap;gap:10px}
+.share-row .btn{flex:1 1 46%;padding:13px 16px;font-size:15px}
+.btn.wa{background:#25D366;color:#04231C}
+.btn.tg{background:#2AABEE;color:#04231C}
+.btn.copy{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--txt)}
+.note{font-size:12.5px;color:#8C95B4;margin:10px 0 0}
+</style>
 </head>
 <body>
 
@@ -279,9 +339,97 @@ footer{
   <a class="btn ghost" href="https://t.me/bloodread" target="_blank" rel="noopener">كلّمنا على تليجرام</a>
 </section>
 
+
+<section class="sec" id="sites">
+  <h2>المواقع المدعومة</h2>
+  <p class="sub">سحّاب بينزّل من المواقع دي على طول، ولسه بنضيف مواقع جديدة.</p>
+  <div class="grid4">
+    <div class="site-tile">إنستجرام<span>ريلز وستوري وفيديو</span></div>
+    <div class="site-tile">تيك توك<span>فيديو من غير علامة مائية</span></div>
+    <div class="site-tile">فيسبوك<span>فيديو وريلز</span></div>
+    <div class="site-tile">إكس (تويتر)<span>فيديو من التغريدات</span></div>
+  </div>
+  <p class="note">وبنضيف مواقع جديدة باستمرار. لو لقيت موقع مش شغال، ابعتهولنا على تيليجرام ونشوفه.</p>
+</section>
+
+<section class="sec" id="ishara">
+  <h2>إشارة كمان من نفس المطوّر</h2>
+  <p class="sub">تطبيق تاني مختلف: مشغّل IPTV لمشاهدة قنواتك المفضلة على الموبايل.</p>
+  <div class="ishara">
+    <div class="head">
+      <svg class="ishara-logo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="ishg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00D4A0"/><stop offset="1" stop-color="#2A8CF0"/></linearGradient></defs><g transform="translate(256 256) scale(0.85) translate(-256 -270)"><path d="M150 150l60 54M362 150l-60 54" stroke="#ffffff" stroke-width="26" stroke-linecap="round" fill="none"/><rect x="96" y="186" width="320" height="216" rx="44" fill="#ffffff"/><path d="M232 250l76 44-76 44z" fill="url(#ishg)"/></g></svg>
+      <div>
+        <h3>إشارة</h3>
+        <p class="who">مشغّل IPTV — أندرويد</p>
+      </div>
+    </div>
+    <p>حط رابط قنواتك أو قايمة M3U وشاهدها بترتيب، مع دليل برامج وزرار يكمّل آخر قناة وقفت عندها.</p>
+    <div class="feat"><span>دليل برامج</span><span>مفضلة</span><span>كمّل آخر قناة</span><span>بحث سريع</span></div>
+    <a class="btn ishara-btn big" href="https://ahmedkhaled1133.github.io/iptv/1-1-iptv-3.16.bin" download="ishara-3.16.apk">حمّل إشارة 3.16</a>
+    <p class="note">الإصدار 3.16 — 6.9 ميجا — أندرويد 5.0 وأحدث</p>
+  </div>
+</section>
+
+<section class="sec" id="install">
+  <h2>إزاي تثبت التطبيق</h2>
+  <p class="sub">أربع خطوات بس، وأول مرة بس هي اللي بتطلب منك تسمح بالتثبيت.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><h4>اضغط «حمّل سحّاب»</h4><p>التحميل بيبدأ على طول، والملف بينزل في مجلد التنزيلات.</p></div></div>
+    <div class="step"><div class="n">2</div><div><h4>افتح الملف من الإشعار</h4><p>لو مفيش إشعار، افتح مدير الملفات ← Downloads وهتلاقي الملف.</p></div></div>
+    <div class="step"><div class="n">3</div><div><h4>لو ظهر تحذير، اسمح بالتثبيت</h4><p>اضغط «الإعدادات» وفعّل «السماح من هذا المصدر»، وبعدين ارجع واضغط «تثبيت».</p></div></div>
+    <div class="step"><div class="n">4</div><div><h4>افتح سحّاب</h4><p>خلاص. الصق أي لينك فيديو واضغط تحميل.</p></div></div>
+  </div>
+</section>
+
+<section class="sec" id="changelog">
+  <h2>الجديد في كل نسخة</h2>
+  <p class="sub">كل تعديل بننزّله، من الأحدث للأقدم.</p>
+  <ul class="log">
+    <li><div class="row"><span class="tag-app tag-ishara">إشارة</span><b>3.16</b><time>٧ ديسمبر ٢٠٢٦</time></div><p>إصلاح أيقونة التطبيق: اللوجو بقى ظاهر صح على أيقونة إشارة.</p></li>
+    <li><div class="row"><span class="tag-app tag-sahhab">سحّاب</span><b>6.1</b><time>٦ ديسمبر ٢٠٢٦</time></div><p>قايمة التحميلات بزرار واحد و⋯، فلاتر في سطر واحد، نتيجة الفيديو وزرار التحميل على طول، وإصلاحات صغيرة.</p></li>
+    <li><div class="row"><span class="tag-app tag-ishara">إشارة</span><b>3.15</b><time>٦ ديسمبر ٢٠٢٦</time></div><p>التطبيق بقى اسمه إشارة: لوجو وألوان جديدة، ثلاثة تبويبات، دليل البرامج في الهيدر، زرار كمّل آخر قناة، وإصلاحات.</p></li>
+    <li><div class="row"><span class="tag-app tag-ishara">إشارة</span><b>3.14</b><time>٦ ديسمبر ٢٠٢٦</time></div><p>إصلاح كراش الملفات الكبيرة: الردود بقت بتوصل للتطبيق على أجزاء.</p></li>
+    <li><div class="row"><span class="tag-app tag-sahhab">سحّاب</span><b>6.0</b><time>ديسمبر ٢٠٢٦</time></div><p>الاسم بقى سحّاب، لوجو وألوان جديدة، شاشة رئيسية بزرار واحد الصق وحمّل، وإعدادات منظمة.</p></li>
+  </ul>
+</section>
+
+<section class="sec" id="share">
+  <h2>شارك التطبيق</h2>
+  <p class="sub">لو عاجبك سحّاب، ابعته لحد محتاجه.</p>
+  <div class="share-row">
+    <a class="btn wa" id="shareWa" href="#">واتساب</a>
+    <a class="btn tg" id="shareTg" href="#">تيليجرام</a>
+    <button class="btn copy" id="shareCopy" type="button">انسخ اللينك</button>
+    <a class="btn ghost" href="https://t.me/bloodread" target="_blank" rel="noopener">كلّمنا على تيليجرام</a>
+  </div>
+  <p class="note" id="copyMsg" hidden>تم نسخ اللينك ✅</p>
+</section>
+
 <footer>
   سحّاب © 2026 · كل الحقوق محفوظة
 </footer>
 
+
+<script>
+(function(){
+  var url = 'https://sahhab.pages.dev/';
+  var text = 'سحّاب — نزّل أي فيديو من أي موقع: ' + url;
+  var wa = document.getElementById('shareWa');
+  var tg = document.getElementById('shareTg');
+  if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(text);
+  if (tg) tg.href = 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent('سحّاب — نزّل أي فيديو من أي موقع');
+  var cp = document.getElementById('shareCopy');
+  var msg = document.getElementById('copyMsg');
+  if (cp) cp.addEventListener('click', function(){
+    var done = function(){ if(msg){ msg.hidden=false; setTimeout(function(){ msg.hidden=true; }, 2200); } };
+    if (navigator.share) { navigator.share({title:'سحّاب', text:'نزّل أي فيديو من أي موقع', url:url}).then(done).catch(function(){}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done); }
+    else { var t=document.createElement('textarea'); t.value=url; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); }
+  });
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('15-sw.js').catch(function(){}); });
+  }
+})();
+</script>
 </body>
 </html>
