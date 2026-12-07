@@ -214,8 +214,8 @@ footer{
 .ishara .feat{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .ishara .feat span{font-size:12.5px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(0,212,160,.25)}
 .btn.ishara-btn{background:linear-gradient(135deg,#00D4A0,#2A8CF0);color:#04231C;box-shadow:0 12px 28px rgba(0,212,160,.28)}
-.ishara-shots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 14px}
-.ishara-shots img{width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.12);display:block;background:#0B1020}
+.ishara-shots{display:flex;gap:10px;overflow-x:auto;margin:2px 0 14px;padding-bottom:6px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.ishara-shots img{flex:0 0 66%;width:66%;height:auto;border-radius:16px;border:1px solid rgba(255,255,255,.14);display:block;background:#0B1020;scroll-snap-align:start}
 /* install steps */
 .steps{display:grid;gap:12px}
 .step{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
