@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سحّاب — نزّل أي فيديو من أي موقع</title>
+<meta name="description" content="سحّاب: تطبيق أندرويد بينزّل الفيديوهات والصور والصوت من إكس وتيك توك وفيسبوك وإنستجرام وأي موقع، بجودة عالية ومن غير إعلانات.">
+<meta name="theme-color" content="#0B1020">
+<meta property="og:title" content="سحّاب — نزّل أي فيديو من أي موقع">
+<meta property="og:description" content="تحميل فيديوهات وصور وصوت من أي موقع، مشغّل داخلي، MP3، ترجمة، وقفل PIN. من غير إعلانات.">
+<meta property="og:image" content="1-icon.png">
+<link rel="icon" href="1-icon.png">
+<link rel="preload" href="7-kufi-black.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{
+  font-family:'Kufi';
+  src:url('7-kufi-black.ttf') format('truetype');
+  font-weight:900;font-style:normal;font-display:swap;
+}
+:root{
+  --bg:#0B1020; --bg2:#0E1530; --card:#131A36;
+  --line:rgba(255,255,255,.09);
+  --txt:#F2F5FF; --muted:#A7B0CC;
+  --pink:#FF4D7E; --violet:#6D3DF2;
+  --grad:linear-gradient(135deg,#FF4D7E 0%,#6D3DF2 100%);
+  --radius:20px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--txt);
+  font-family:system-ui,-apple-system,"Segoe UI","Noto Naskh Arabic","Droid Arabic Naskh",Roboto,sans-serif;
+  font-size:16px;line-height:1.7;
+  overflow-x:hidden;
+}
+h1,h2,h3,.kufi{font-family:'Kufi',system-ui,"Noto Kufi Arabic",sans-serif;font-weight:900;line-height:1.25;letter-spacing:0}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+/* header */
+.top{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 16px;
+  background:rgba(11,16,32,.82);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:9px;font-family:'Kufi',sans-serif;font-size:19px}
+.brand img{width:32px;height:32px;border-radius:9px}
+.mini-cta{
+  padding:7px 15px;border-radius:999px;font-size:14px;font-weight:700;
+  background:var(--grad);color:#fff;box-shadow:0 6px 18px rgba(255,77,126,.28);
+}
+
+/* hero */
+.hero{position:relative;padding:34px 18px 8px;text-align:center;overflow:hidden}
+.hero .glow{
+  position:absolute;inset-inline-start:50%;top:-160px;width:520px;height:520px;transform:translateX(50%);
+  background:radial-gradient(circle,rgba(255,77,126,.34),rgba(109,61,242,.22) 45%,transparent 70%);
+  filter:blur(10px);pointer-events:none;
+}
+.hero h1{
+  position:relative;margin:0 0 12px;font-size:clamp(30px,9.5vw,44px);
+}
+.hero h1 em{
+  font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.lede{position:relative;margin:0 auto 22px;max-width:34ch;color:var(--muted);font-size:16.5px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:12px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 26px;border-radius:16px;font-weight:800;font-size:16.5px;
+  border:1px solid transparent;transition:transform .15s ease,box-shadow .15s ease;
+}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--grad);color:#fff;box-shadow:0 14px 34px rgba(255,77,126,.32)}
+.btn.ghost{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--txt)}
+.btn.big{width:100%;padding:17px 24px;font-size:18px}
+.tiny{margin:0;color:#8C95B4;font-size:13px}
+
+.phones{position:relative;margin:26px auto 0;max-width:300px}
+.phones img{
+  border-radius:26px;border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.03);
+}
+.sites{
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+  margin:20px 0 0;padding:0;list-style:none;color:var(--muted);font-size:13.5px;
+}
+.sites li{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
+
+/* sections */
+.sec{padding:46px 18px 0;max-width:720px;margin:0 auto}
+.sec h2{font-size:clamp(23px,6.4vw,30px);margin:0 0 6px;text-align:center}
+.sec .sub{margin:0 0 22px;text-align:center;color:var(--muted);font-size:15px}
+
+/* video */
+.video-wrap{
+  position:relative;border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);background:#000;box-shadow:0 20px 50px rgba(0,0,0,.45);
+}
+.video-wrap video{width:100%;display:block;aspect-ratio:16/9;background:#000}
+.note{margin:10px 2px 0;color:#8C95B4;font-size:12.5px;text-align:center}
+
+/* screenshot strip */
+.strip{
+  display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:4px 2px 14px;margin-inline:-18px;padding-inline:18px;
+  scrollbar-width:none;
+}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{margin:0;flex:0 0 auto;width:176px;scroll-snap-align:center}
+.strip img{
+  width:100%;border-radius:18px;border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 14px 30px rgba(0,0,0,.45);
+}
+.strip figcaption{margin-top:8px;text-align:center;font-size:13px;color:var(--muted)}
+
+/* features */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 13px;
+}
+.card .ic{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:var(--grad);margin-bottom:9px;font-size:17px;color:#fff;
+}
+.card h3{margin:0 0 4px;font-size:15px;font-family:'Kufi',sans-serif}
+.card p{margin:0;font-size:13px;color:var(--muted);line-height:1.6}
+
+/* download */
+.dl-card{
+  background:linear-gradient(160deg,rgba(255,77,126,.14),rgba(109,61,242,.14));
+  border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:24px 18px;text-align:center;
+}
+.dl-card h2{margin-top:0}
+.meta{
+  display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:0 0 18px;padding:0;list-style:none;
+  font-size:12.5px;color:#C6CEE6;
+}
+.meta li{padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+
+/* faq */
+details{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:13px 15px;margin-bottom:9px;
+}
+details summary{
+  cursor:pointer;font-weight:800;font-size:15px;list-style:none;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+details summary::-webkit-details-marker{display:none}
+details summary::after{
+  content:"+";font-family:system-ui;font-weight:400;font-size:20px;color:var(--pink);line-height:1;
+}
+details[open] summary::after{content:"–"}
+details p{margin:9px 0 0;color:var(--muted);font-size:14px}
+
+/* contact + footer */
+.contact{text-align:center;padding-bottom:20px}
+.contact .btn{margin-top:6px}
+footer{
+  margin-top:40px;padding:22px 18px 34px;text-align:center;color:#7C86A6;font-size:12.5px;
+  border-top:1px solid var(--line);
+}
+@media (min-width:560px){
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .strip figure{width:196px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><img src="1-icon.png" alt="لوجو سحّاب"><span>سحّاب</span></div>
+  <a class="mini-cta" href="#download">حمّل التطبيق</a>
+</header>
+
+<section class="hero">
+  <div class="glow" aria-hidden="true"></div>
+  <h1>نزّل أي فيديو<br><em>من أي موقع.</em></h1>
+  <p class="lede">سحّاب بينزّل الفيديوهات والصور والصوت من إكس وتيك توك وفيسبوك وإنستجرام وأي موقع تاني — بجودة عالية، وفي ثواني.</p>
+  <div class="cta-row">
+    <a class="btn primary" href="#download">حمّل التطبيق</a>
+    <a class="btn ghost" href="#video">شوفه شغال</a>
+  </div>
+  <p class="tiny">مجاني · من غير إعلانات · بيتثبت فوق النسخة القديمة</p>
+  <div class="phones"><img src="2-shot-home-dark.webp" width="390" height="800" alt="الشاشة الرئيسية لتطبيق سحّاب"></div>
+  <ul class="sites">
+    <li>X</li><li>تيك توك</li><li>فيسبوك</li><li>إنستجرام</li><li>وأي لينك فيديو</li>
+  </ul>
+</section>
+
+<section class="sec" id="video">
+  <h2>شوفه في ٢١ ثانية</h2>
+  <p class="sub">من اللينك لحد الفيديو على جهازك</p>
+  <div class="video-wrap">
+    <video src="8-demo.mp4" poster="9-demo-poster.jpg" muted loop playsinline autoplay preload="metadata"></video>
+  </div>
+  <p class="note">فيديو توضيحي معمول من شاشات التطبيق نفسها، مش تصوير لموبايل.</p>
+</section>
+
+<section class="sec" id="screens">
+  <h2>التطبيق من جوه</h2>
+  <p class="sub">اسحب وشوف الشاشات</p>
+  <div class="strip">
+    <figure><img src="2-shot-home-dark.webp" width="390" height="800" alt="الشاشة الرئيسية بالوضع الغامق" loading="lazy"><figcaption>الرئيسية — غامق</figcaption></figure>
+    <figure><img src="3-shot-home-light.webp" width="390" height="800" alt="الشاشة الرئيسية بالوضع الفاتح" loading="lazy"><figcaption>الرئيسية — فاتح</figcaption></figure>
+    <figure><img src="4-shot-result.webp" width="390" height="800" alt="اختيار جودة الفيديو" loading="lazy"><figcaption>اختار الجودة</figcaption></figure>
+    <figure><img src="5-shot-list.webp" width="390" height="800" alt="قايمة التحميلات" loading="lazy"><figcaption>التحميلات</figcaption></figure>
+    <figure><img src="6-shot-settings.webp" width="390" height="1500" alt="الإعدادات" loading="lazy"><figcaption>الإعدادات</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="features">
+  <h2>إيه اللي بيعمله</h2>
+  <p class="sub">كل حاجة في تطبيق واحد</p>
+  <div class="grid">
+    <div class="card"><div class="ic">↓</div><h3>أي موقع تقريبًا</h3><p>إكس، تيك توك، فيسبوك، إنستجرام، وأي لينك فيديو تاني.</p></div>
+    <div class="card"><div class="ic">▶</div><h3>مشغّل جوه التطبيق</h3><p>شغّل الفيديو قبل ما تنزّله وتتأكد إنه هو اللي عايزه.</p></div>
+    <div class="card"><div class="ic">♪</div><h3>صوت MP3</h3><p>حوّل أي فيديو لصوت لوحده بجودة عالية.</p></div>
+    <div class="card"><div class="ic">A</div><h3>ترجمة</h3><p>نزّل ملف الترجمة مع الفيديو لو الموقع بيوفّرها.</p></div>
+    <div class="card"><div class="ic">⏱</div><h3>تحديد السرعة</h3><p>حدّد سرعة التحميل عشان باقي التطبيقات تفضل شغالة.</p></div>
+    <div class="card"><div class="ic">◷</div><h3>تحميل مجدول</h3><p>خلّيه ينزّل في الوقت اللي تحدده.</p></div>
+    <div class="card"><div class="ic">🔒</div><h3>قفل PIN</h3><p>اقفل التطبيق بكود عشان محدش يفتحه غيرك.</p></div>
+    <div class="card"><div class="ic">✕</div><h3>من غير إعلانات</h3><p>ولا إعلان واحد، ولا حاجة بتتفتح لوحدها.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="download">
+  <div class="dl-card">
+    <h2>حمّل سحّاب</h2>
+    <ul class="meta">
+      <li>الإصدار 6.1</li><li>3.1 ميجا</li><li>أندرويد 5.0 وأحدث</li><li>ملف APK</li>
+    </ul>
+    <a class="btn primary big" href="https://ahmedkhaled1133.github.io/videosaver/6-apk-as.bin">حمّل التطبيق الآن</a>
+    <p class="tiny" style="margin-top:12px">لو عندك نسخة قديمة، التحديث بيتثبت فوقها وبيحافظ على التحميلات والإعدادات.</p>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <h2>أسئلة شائعة</h2>
+  <p class="sub">كل اللي محتاج تعرفه قبل التثبيت</p>
+
+  <details open>
+    <summary>إزاي أثبت التطبيق؟</summary>
+    <p>نزّل ملف APK من الزرار اللي فوق، افتحه من الإشعار أو من مجلد التنزيلات. لو ظهرت رسالة إن التثبيت من مصادر غير معروفة محتاج إذن، اضغط «الإعدادات» واسمح للمتصفح أو مدير الملفات، وبعدين «تثبيت».</p>
+  </details>
+
+  <details>
+    <summary>بيشتغل على أنهي إصدار أندرويد؟</summary>
+    <p>أندرويد 5.0 وأحدث.</p>
+  </details>
+
+  <details>
+    <summary>محتاج صلاحيات إيه؟</summary>
+    <p>الإنترنت والتخزين (عشان ينزّل ويحفظ الفيديوهات) والإشعارات (عشان تشوف تقدّم التحميل). مش بيطلب حساب ولا بياخد حاجة تانية.</p>
+  </details>
+
+  <details>
+    <summary>بيشتغل مع إكس وتيك توك وفيسبوك وإنستجرام؟</summary>
+    <p>أيوه، دول أكتر المواقع استخدامًا مع التطبيق. ولو لقيت موقع مش بيشتغل، ابعت اللينك وهنشوفه.</p>
+  </details>
+
+  <details>
+    <summary>فيه إعلانات؟</summary>
+    <p>لأ. مفيش إعلانات ولا نوافذ بتتفتح لوحدها.</p>
+  </details>
+
+  <details>
+    <summary>إزاي بجيب التحديثات؟</summary>
+    <p>التطبيق بيعرضلك التحديث أول ما تفتحه لو فيه نسخة جديدة، وبتثبتها فوق القديمة من غير ما تمسح التطبيق أو تحميلاتك.</p>
+  </details>
+</section>
+
+<section class="sec contact" id="contact">
+  <h2>عندك سؤال أو مشكلة؟</h2>
+  <p class="sub">كلّمنا على تليجرام وهنرد عليك</p>
+  <a class="btn ghost" href="https://t.me/bloodread" target="_blank" rel="noopener">كلّمنا على تليجرام</a>
+</section>
+
+<footer>
+  سحّاب © 2026 · كل الحقوق محفوظة
+</footer>
+
+</body>
+</html>
